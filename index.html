@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praveen K — Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <script>
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function(e){
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute("href"))
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+    });
+});
+
+
+const sections = document.querySelectorAll("section, .sec");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 150;
+
+        if(pageYOffset >= sectionTop){
+            current = section.getAttribute("id");
+        }
+    });
+
+    document.querySelectorAll(".nav-links a")
+    .forEach(link => {
+
+        link.classList.remove("active");
+
+        if(link.getAttribute("href").includes(current)){
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+
+// =========================
+// COUNTER ANIMATION
+// =========================
+const counters = document.querySelectorAll(".hstat-num");
+
+const animateCounter = () => {
+
+    counters.forEach(counter => {
+
+        const target = parseFloat(counter.innerText);
+
+        let count = 0;
+
+        const update = () => {
+
+            count += target / 60;
+
+            if(count < target){
+                counter.innerText =
+                target % 1 !== 0
+                ? count.toFixed(2)
+                : Math.floor(count);
+
+                requestAnimationFrame(update);
+
+            } else {
+                counter.innerText = target;
+            }
+
+        };
+
+        update();
+
+    });
+
+};
+
+animateCounter();
+
+
+// =========================
+// SCROLL REVEAL
+// =========================
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+
+    });
+
+},{
+    threshold:0.15
+});
+
+document.querySelectorAll(
+".proj-card,.skill-card,.edu-card,.act-item,.contact-shell"
+).forEach(el => {
+
+    el.classList.add("hidden");
+    observer.observe(el);
+
+});
+
+
+// =========================
+// TYPING EFFECT
+// =========================
+const text =
+"Full Stack Developer | Java | Python | Spring Boot";
+
+const tag = document.querySelector(".hero-tag");
+
+let i = 0;
+
+tag.innerHTML = "";
+
+function typing(){
+
+    if(i < text.length){
+
+        tag.innerHTML += text.charAt(i);
+        i++;
+
+        setTimeout(typing,60);
+    }
+
+}
+
+typing();
+
+
+// =========================
+// PROJECT CARD TILT
+// =========================
+document.querySelectorAll(".proj-card").forEach(card => {
+
+    card.addEventListener("mousemove",(e)=>{
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateX = -(y - rect.height/2)/15;
+        const rotateY = (x - rect.width/2)/15;
+
+        card.style.transform =
+        `perspective(1000px)
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+        scale(1.04)`;
+
+    });
+
+    card.addEventListener("mouseleave",()=>{
+
+        card.style.transform =
+        "perspective(1000px) rotateX(0) rotateY(0) scale(1)";
+
+    });
+
+});
+
+
+// =========================
+// BACK TO TOP BUTTON
+// =========================
+const topBtn = document.createElement("button");
+
+topBtn.innerHTML = "↑";
+
+topBtn.classList.add("topBtn");
+
+document.body.appendChild(topBtn);
+
+window.addEventListener("scroll",()=>{
+
+    if(window.scrollY > 500){
+        topBtn.classList.add("showBtn");
+    }
+    else{
+        topBtn.classList.remove("showBtn");
+    }
+
+});
+
+topBtn.addEventListener("click",()=>{
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+});
+
+
+// =========================
+// FLOATING ORBS FOLLOW MOUSE
+// =========================
+const orb1 = document.querySelector(".orb1");
+const orb2 = document.querySelector(".orb2");
+
+document.addEventListener("mousemove",(e)=>{
+
+    orb1.style.transform =
+    `translate(${e.clientX/30}px,${e.clientY/30}px)`;
+
+    orb2.style.transform =
+    `translate(${-e.clientX/40}px,${-e.clientY/40}px)`;
+
+});
+  </script>
+
+<div class="orb1"></div>
+<div class="orb2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span class="bracket">[</span> PRAVEEN <span class="name-accent">K</span> <span class="bracket">]</span></div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+  
+<div class="hero">
+  <div class="hero-tag">CSE Student · Full Stack Developer</div>
+  <h1 class="hero-name">
+     PRAVEEN K<br>
+     <!-- <span class="grad">KAVIN</span>  -->
+  </h1> 
+  <div class="hero-desc-row">
+    <p class="hero-desc">
+      Building impactful software solutions from hotel systems to emergency alert platforms. Currently pursuing BE in CSE at SVHEC Gobi, passionate about full-stack development.
+    </p>
+   
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-num">7.78</div>
+        <div class="hstat-label">CGPA</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">4</div>
+        <div class="hstat-label">Projects</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">2</div>
+        <div class="hstat-label">Papers</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-grad">View Projects</a>
+    <a href="#contact" class="btn-ghost">Get in Touch</a>
+    
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Java</span><span class="dot">✦</span>
+    <span>Python</span><span class="dot">✦</span>
+    <span>JavaScript</span><span class="dot">✦</span>
+    <span>Spring Boot</span><span class="dot">✦</span>
+    <span>Django</span><span class="dot">✦</span>
+    <span>Flask</span><span class="dot">✦</span>
+    <span>MySQL</span><span class="dot">✦</span>
+    <span>MongoDB</span><span class="dot">✦</span>
+    <span>Power BI</span><span class="dot">✦</span>
+    <span>HTML / CSS</span><span class="dot">✦</span>
+    <span>Java</span><span class="dot">✦</span>
+    <span>Python</span><span class="dot">✦</span>
+    <span>JavaScript</span><span class="dot">✦</span>
+    <span>Spring Boot</span><span class="dot">✦</span>
+    <span>Django</span><span class="dot">✦</span>
+    <span>Flask</span><span class="dot">✦</span>
+    <span>MySQL</span><span class="dot">✦</span>
+    <span>MongoDB</span><span class="dot">✦</span>
+    <span>Power BI</span><span class="dot">✦</span>
+    <span>HTML / CSS</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="sec" id="projects">
+  <div class="sec-label">// What I've built</div>
+  <h2 class="sec-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-index">PROJECT_01</div>
+      <div class="proj-name">Electricity Bill Generator</div>
+      <p class="proj-desc">Centralized digital platform to input usage details, auto-calculate bills and display itemized results for users.</p>
+      <div class="proj-tech">
+        <span class="ptag">HTML/CSS</span><span class="ptag">Java</span><span class="ptag">MySQL</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-index">PROJECT_02</div>
+      <div class="proj-name">Uber Management System</div>
+      <p class="proj-desc">Web-based app to manage users, drivers, and rides with full CRUD — add, update, and view functionalities.</p>
+      <div class="proj-tech">
+        <span class="ptag">Flask</span><span class="ptag">Python</span><span class="ptag">MySQL</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-index">PROJECT_03</div>
+      <div class="proj-name">Hotel Management System</div>
+      <p class="proj-desc">Streamlines room booking, customer registration, check-in/check-out, billing, and room availability management.</p>
+      <div class="proj-tech">
+        <span class="ptag">HTML/CSS/JS</span><span class="ptag">Django</span><span class="ptag">MySQL</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-index">PROJECT_04</div>
+      <div class="proj-name">Emergency SOS Alert System</div>
+      <p class="proj-desc">Sends instant SOS notifications with live location to registered emergency contacts during crisis situations.</p>
+      <div class="proj-tech">
+        <span class="ptag">HTML/CSS/JS</span><span class="ptag">Spring Boot</span><span class="ptag">MySQL</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div-line">
+
+<!-- SKILLS -->
+<div class="sec" id="skills">
+  <div class="sec-label">// What I work with</div>
+  <h2 class="sec-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title">Languages</div>
+      <div class="pills">
+        <span class="pill">Java</span>
+        <span class="pill">Python</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">HTML</span>
+        <span class="pill">CSS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Tools & Platforms</div>
+      <div class="pills">
+        <span class="pill">VS Code</span>
+        <span class="pill">Eclipse IDE</span>
+        <span class="pill">MySQL</span>
+        <span class="pill">MongoDB</span>
+        <span class="pill">Power BI</span>
+        <span class="pill">XAMPP</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Soft Skills</div>
+      <div class="pills">
+        <span class="pill">Team Collaboration</span>
+        <span class="pill">Leadership</span>
+        <span class="pill">Time Management</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="div-line">
+
+<!-- EDUCATION -->
+<div class="sec" id="education">
+  <div class="sec-label">// Academic journey</div>
+  <h2 class="sec-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-yr">2023 – 2027</div>
+      <div class="edu-deg">BE — Computer Science & Engineering</div>
+      <div class="edu-school">Shree Venkateshwara Hi-Tech Engineering College, Gobi, TN</div>
+      <span class="edu-cgpa">CGPA: 7.78 (5th Sem)</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-yr">2023</div>
+      <div class="edu-deg">Higher Secondary — Bio Maths</div>
+      <div class="edu-school">Mangalam Higher Secondary School, Anthiyur, TN</div>
+    </div>
+  </div>
+</div>
+
+<hr class="div-line">
+
+<!-- ACTIVITIES -->
+<div class="sec" id="activities">
+  <div class="sec-label">// Beyond the classroom</div>
+  <h2 class="sec-title">Presentations & Workshops</h2>
+  <div class="act-list">
+    <div class="act-item">
+      <span class="act-badge pp">PAPER</span>
+      <div class="act-text">Presented <strong>"Blockchain Technology"</strong> at Sri Sai Ranganathan Engineering College</div>
+    </div>
+    <div class="act-item">
+      <span class="act-badge pp">PAPER</span>
+      <div class="act-text">Presented <strong>"Quantum Computing"</strong> at Sasurie Engineering College</div>
+    </div>
+    <div class="act-item">
+      <span class="act-badge ws">WKSP</span>
+      <div class="act-text">Attended <strong>"Generative AI"</strong> workshop at Erode Sengunthar Engineering College</div>
+    </div>
+    <div class="act-item">
+      <span class="act-badge ws">WKSP</span>
+      <div class="act-text">Completed <strong>Power BI</strong> workshop via Office Master (online)</div>
+    </div>
+    <div class="act-item">
+      <span class="act-badge ws">WKSP</span>
+      <div class="act-text">Completed <strong>Meta Ads</strong> workshop via GUVI HCL (online)</div>
+    </div>
+  </div>
+</div>
+
+<hr class="div-line">
+
+<!-- CONTACT -->
+<div class="sec" id="contact">
+  
+  <div class="contact-shell">
+    <div class="contact-inner">
+      <div class="profile-wrap">
+    <img src="webimage1.png" alt="Praveen K" class="profile-img">
+</div>
+      <div class="contact-title">Let's Build Something</div>
+      <p class="contact-sub">Open to internships, collaborations, and new opportunities. Drop a message!</p>
+      <div class="contact-links">
+        <a href="tel:+919025580191" class="clink">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 012 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +91 90255 80191
+        </a>
+        <a href="mailto:praveenkavin0007@gmail.com" class="clink">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          praveenkavin0007@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/praveen-k-836254370" target="_blank" class="clink">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/12praveen42006" target="_blank" class="clink">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+        <a href="#" class="clink">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Erode, TN
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footerdesign"> 
+  <footer>© 2023 Praveen K | All rights reserved.
+
+  </footer> </div>
+
+</body>
+</html>
